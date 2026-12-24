@@ -2,19 +2,17 @@ import { SKILLS } from '../data';
 
 export default function Skills() {
   return (
-    <section className="shell content-section" id="skills" aria-labelledby="skills-title">
-      <div className="section-heading">
-        <div><h2 id="skills-title">Technical skills<span className="accent">.</span></h2></div>
-      </div>
-      <div className="skill-grid">
-        {SKILLS.map(({ category, skills }) => (
-          <article key={category} className="skill-card">
-            <h3>{category}</h3>
-            <ul className="tags">
-              {skills.map((skill) => <li key={skill}>{skill}</li>)}
-            </ul>
-          </article>
-        ))}
+    <section className="sheet" id="skills" aria-labelledby="skills-title" data-w="Container">
+      <div className="shell section" data-w="Column">
+        <h2 id="skills-title"><span data-w="Text">Skills</span></h2>
+        <dl className="skills" data-w="Wrap">
+          {SKILLS.map(({ category, skills }) => (
+            <div key={category} data-w="Column">
+              <dt data-w="Text">{category}</dt>
+              <dd data-w="Text">{skills.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

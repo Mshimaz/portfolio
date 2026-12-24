@@ -1,77 +1,88 @@
-import { useState } from 'react';
-import { PROJECTS } from '../data';
+import { APPS, EXPERIMENTS, GOPARTY } from '../data';
 
-const filters = [
-  ['all', 'All projects'],
-  ['published', 'Published apps'],
-  ['experiments', 'Experiments'],
-];
-
-const projectArt = {
-  'GoParty Seller': { theme: 'seller', mark: 'G', label: 'Manage events', stat: 'Bookings' },
-  'GoParty Customer': { theme: 'customer', mark: 'G', label: 'Plan an event', stat: 'Explore' },
-  Featsclub: { theme: 'feats', mark: 'F', label: 'Talent platform', stat: 'Discover' },
-  'Electromate Qatar': { theme: 'electro', mark: 'E', label: 'Shop electronics', stat: 'Catalog' },
-};
-
-function ProjectArtwork({ art }) {
+function StoreLinks({ title, links }) {
   return (
-    <div className={`project-art art-${art.theme}`} aria-hidden="true">
-      <div className="art-orbit" />
-      <div className="art-device">
-        <div className="art-device-top"><span>{art.mark}</span><i /></div>
-        <div className="art-label">{art.label}</div>
-        <div className="art-widget"><span>{art.stat}</span><i /><i /><i /><i /><i /></div>
-        <div className="art-lines"><i /><i /><i /></div>
-      </div>
+    <div className="actions" data-w="Row">
+      {links.appstore && <a className="button" href={links.appstore} target="_blank" rel="noreferrer" aria-label={`${title} on the App Store`} data-w="FilledButton">App Store</a>}
+      {links.playstore && <a className="button" href={links.playstore} target="_blank" rel="noreferrer" aria-label={`${title} on Google Play`} data-w="FilledButton">Google Play</a>}
+    </div>
+  );
+}
+
+function Screens({ screens, height = 1300 }) {
+  return (
+    <div className="screens" data-w="Row">
+      {screens.map(({ src, alt }) => (
+        <img key={src} src={src} alt={alt} loading="lazy" width="600" height={height} data-w="Image" />
+      ))}
+    </div>
+  );
+}
+
+function AppTitle({ icon, title }) {
+  return (
+    <div className="app-title" data-w="Row">
+      <img src={icon} alt="" width="64" height="64" loading="lazy" data-w="Image" />
+      <h3 data-w="Text">{title}</h3>
     </div>
   );
 }
 
 export default function Projects() {
-  const [filter, setFilter] = useState('all');
-  const visible = PROJECTS.filter(({ links }) => {
-    const published = Boolean(links.playstore || links.appstore);
-    return filter === 'all' || (filter === 'published' ? published : !published);
-  });
-
   return (
-    <section className="shell content-section" id="projects" aria-labelledby="projects-title">
-      <div className="section-heading">
-        <div>
-          <h2 id="projects-title">Selected work<span className="accent">.</span></h2>
-          <p>Production apps, full-stack builds, and early experiments.</p>
-        </div>
-        <div className="project-filters" role="group" aria-label="Filter projects">
-          {filters.map(([value, label]) => (
-            <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>
-          ))}
-        </div>
-      </div>
-      <p className="sr-only" role="status">{visible.length} projects shown</p>
-      <div className="project-grid">
-        {visible.map((project) => {
-          const art = projectArt[project.title];
-          return (
-            <article className="project-card" key={project.title}>
-              {art && <ProjectArtwork art={art} />}
-              <div className="project-body">
-                <p className="project-type">{project.subtitle}</p>
-                <h3>{project.title}</h3>
-                <p className="project-description">{project.description}</p>
-                <ul className="tags" aria-label="Technologies">
-                  {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-                </ul>
-                {(project.links.playstore || project.links.appstore) && (
-                  <div className="project-links">
-                    {project.links.playstore && <a href={project.links.playstore} target="_blank" rel="noreferrer" aria-label={`${project.title} on Google Play`}>Google Play</a>}
-                    {project.links.appstore && <a href={project.links.appstore} target="_blank" rel="noreferrer" aria-label={`${project.title} on the App Store`}>App Store</a>}
-                  </div>
-                )}
+    <section className="apps" id="projects" aria-labelledby="projects-title" data-w="Column">
+      <h2 className="shell" id="projects-title"><span data-w="Text">Apps you can download</span></h2>
+
+      <article className="band band-goparty" aria-labelledby="goparty-title" data-w="Container">
+        <div className="shell" data-w="Column">
+          <header className="band-intro">
+            <h3 id="goparty-title" data-w="Text">{GOPARTY.title}</h3>
+            <p data-w="Text">{GOPARTY.description}</p>
+          </header>
+          <div className="pair" data-w="Row">
+            {GOPARTY.apps.map((app) => (
+              <div key={app.title} className="pair-app" data-w="Column">
+                <Screens screens={app.screens} />
+                <AppTitle {...app} />
+                <p data-w="Text">{app.description}</p>
+                <StoreLinks {...app} />
               </div>
-            </article>
-          );
-        })}
+            ))}
+          </div>
+          <div className="behind" data-w="Column">
+            <h4 data-w="Text">What I built behind them</h4>
+            <dl data-w="Wrap">
+              {GOPARTY.behind.map(({ name, detail }) => (
+                <div key={name} data-w="Column"><dt>{name}</dt><dd>{detail}</dd></div>
+              ))}
+            </dl>
+          </div>
+        </div>
+      </article>
+
+      {APPS.map((app) => (
+        <article key={app.title} className={`band band-${app.theme}`} data-w="Container">
+          <div className="shell band-split" data-w="Row">
+            <div className="band-copy" data-w="Column">
+              <AppTitle {...app} />
+              <p data-w="Text">{app.description}</p>
+              <p className="tech" data-w="Text">Built with {app.technologies.join(', ')}</p>
+              <StoreLinks {...app} />
+            </div>
+            <Screens screens={app.screens} height={app.screenHeight} />
+          </div>
+        </article>
+      ))}
+
+      <div className="shell experiments" data-w="Row">
+        <h3 data-w="Text">Earlier experiments</h3>
+        {EXPERIMENTS.map(({ title, description, technologies }) => (
+          <div key={title} data-w="Column">
+            <h4 data-w="Text">{title}</h4>
+            <p data-w="Text">{description}</p>
+            <p className="tech" data-w="Text">Built with {technologies}</p>
+          </div>
+        ))}
       </div>
     </section>
   );

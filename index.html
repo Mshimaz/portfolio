@@ -3,7 +3,12 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/jpeg" href="/profile.jpg" />
+  <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script>
+    // Set the saved color before the first paint.
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'Palm'; } catch { /* default colors */ }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Muhammed Shimaz AK | Software Developer</title>
   <meta name="description" content="Muhammed Shimaz AK is a UAE-based software developer building Flutter apps for iOS and Android, Angular admin portals, and Supabase backends." />

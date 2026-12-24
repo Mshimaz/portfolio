@@ -1,17 +1,15 @@
 # Muhammed Shimaz Portfolio
 
-A modern, animated portfolio website built with React, Vite, and Tailwind CSS.
+Portfolio site built with React and Vite, deployed to GitHub Pages.
 
-## Features
-- **Premium Dark Aesthetic**: Glassmorphism design with a dark blue/slate color palette.
-- **Smooth Animations**: Powered by `framer-motion`.
-- **Responsive Layout**: Works seamlessly on Mobile, Tablet, and Desktop.
+## Inspect layout
+The switch in the header outlines the page the way Flutter's layout inspector does. Any element with a `data-w` attribute appears in it, labelled with that Flutter widget name. The code is in `src/components/Inspector.jsx`.
 
-## Tech Stack
-- React
-- Vite
-- Tailwind CSS
-- Framer Motion
+## Colors and logo
+Tapping the logo in the hero repaints the page. The themes are listed in `src/theme.js` and their colors are in `src/index.css`. Standalone logo files are `public/logo.svg` (app icon) and `public/logo-mark.svg` (one color, no background).
+
+## Content
+All text, links and app images live in `src/data.js`. App icons and screenshots load from each app's App Store listing.
 
 ## Running Locally
 
