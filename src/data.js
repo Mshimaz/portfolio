@@ -75,6 +75,16 @@ const appStoreImage = (path, size) => `https://is1-ssl.mzstatic.com/image/thumb/
 const icon = (path) => appStoreImage(path, '256x256bb.jpg');
 const screen = (path) => appStoreImage(path, '600x1300bb.jpg');
 
+const phoneScreen = (path) => appStoreImage(path, '900x1950bb.jpg');
+
+// Screens for the 3D phone in the hero.
+// `crop` is where the app's own screen sits in the store image: [left, top, right, bottom], from 0 to 1.
+// `fill` and `clean` remove a promotional pop-up. Both use [x, y, width, height, column] on the 512 by 1112
+// phone screen and take their color from that column of the same row: `fill` covers the whole area,
+// `clean` replaces only the light gray left by the pop-up's shadow.
+// For a plain screenshot, leave all three out.
+const GOPARTY_PARTNER_CROP = [.2166, .2880, .7826, .8580];
+
 export const GOPARTY = {
   title: "GoParty",
   description: "An events marketplace for the UAE. Customers plan and book, vendors run their business, and one backend keeps both in step.",
@@ -83,6 +93,10 @@ export const GOPARTY = {
       title: "GoParty Customer",
       description: "Plan an event, book vendors, pay, and track the order.",
       icon: icon('Purple211/v4/92/94/b1/9294b1d7-60e3-e08f-a0d2-969e098ce0b1/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png'),
+      phoneScreens: [
+        { name: "Categories", src: phoneScreen('PurpleSource211/v4/98/77/cc/9877ccd9-ae66-f47f-858d-2d14a5eab12f/goparty_screenshot_2.jpg'), crop: [.2053, .2734, .7938, .8625], fill: [[270, 84, 242, 32, 235], [270, 116, 220, 121, 76], [490, 116, 22, 121, 8]], clean: [[250, 80, 262, 36, 8], [272, 116, 218, 121, 76]] },
+        { name: "Party plans", src: phoneScreen('PurpleSource211/v4/02/43/49/02434960-30b4-8d99-7825-4c1ca8f4999c/goparty_screenshot_3.jpg'), crop: [.2003, .2700, .7988, .8694], fill: [[165, 0, 347, 100, 160]], clean: [[165, 96, 225, 10, 8]] }
+      ],
       screens: [
         { src: screen('PurpleSource211/v4/98/77/cc/9877ccd9-ae66-f47f-858d-2d14a5eab12f/goparty_screenshot_2.jpg'), alt: "GoParty Customer category screen, with party stages, bouncers, flowers and more" },
         { src: screen('PurpleSource221/v4/29/17/f9/2917f964-cd3e-255f-4ca9-0261055c7f7e/goparty_screenshot_1.jpg'), alt: "GoParty Customer home screen with event categories" }
@@ -96,6 +110,10 @@ export const GOPARTY = {
       title: "GoParty Partner",
       description: "The vendor side: list packages, take bookings, and manage orders.",
       icon: icon('Purple211/v4/f1/89/39/f189398d-cf95-7f53-9896-eeaee48400ea/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png'),
+      phoneScreens: [
+        { name: "Dashboard", src: phoneScreen('PurpleSource221/v4/2e/cc/36/2ecc3604-d59e-3250-1dfc-80a3802e05fe/1_Grow_Your_Event_Business.png'), crop: GOPARTY_PARTNER_CROP, fill: [[258, 48, 254, 187, 8]], clean: [[190, 44, 322, 218, 8]] },
+        { name: "Bookings", src: phoneScreen('PurpleSource211/v4/4e/5c/b6/4e5cb627-f688-267d-7d24-a79be12f3316/5_Smart_Calendar_and_Bookings.png'), crop: GOPARTY_PARTNER_CROP, fill: [[192, 48, 320, 170, 8], [226, 218, 286, 18, 8]], clean: [[90, 44, 422, 198, 8], [226, 236, 286, 20, 8]] }
+      ],
       screens: [
         { src: screen('PurpleSource221/v4/2e/cc/36/2ecc3604-d59e-3250-1dfc-80a3802e05fe/1_Grow_Your_Event_Business.png'), alt: "GoParty Partner dashboard showing a vendor's earnings" },
         { src: screen('PurpleSource211/v4/43/eb/b4/43ebb4dd-e831-04fe-8543-849a3ff46543/2_Never_Miss_an_Order.png'), alt: "GoParty Partner order list" }
@@ -122,6 +140,10 @@ export const APPS = [
     description: "A talent platform for people and the organizations that train them. I built and shipped it full stack, with payments and an automated release pipeline.",
     technologies: ["Flutter", "BLoC", "Riverpod", "Firebase", "REST APIs"],
     icon: icon('Purple211/v4/5c/ee/2d/5cee2d65-0309-dbb3-d3ef-6f46cd7a197b/AppIcon-Feats-0-0-1x_U007emarketing-0-11-0-85-220.png'),
+    phoneScreens: [
+      { name: "Community feed", src: phoneScreen('PurpleSource221/v4/e1/1d/fb/e11dfb12-4e66-908e-d058-ade36d6da885/98b7eee3-b063-491d-81f5-af576c3d98fc_ios-5.5-3.png'), crop: [.1995, .2572, .7638, .9500] },
+      { name: "Skills", src: phoneScreen('PurpleSource211/v4/9e/c2/98/9ec29801-2ff3-d702-7ccc-d0fb9cb0ab61/7e235edc-0a7d-40e0-8c3c-7acaa892aed3_ios-5.5-5.png'), crop: [.1995, .2578, .7638, .9500] }
+    ],
     screens: [
       { src: screen('PurpleSource221/v4/d0/f6/c6/d0f6c636-5f20-8ab6-ea3c-bcba7fcadccb/7f1740a2-f5ae-43e0-88b3-d2b40532da72_ios-5.5-1.png'), alt: "FeatsClub cohort screen for a football academy workshop" },
       { src: screen('PurpleSource211/v4/ca/dd/22/cadd22a4-6667-6ee1-e9fb-71e57a419581/ea7fd1e2-c988-4286-87d2-c40d3496e6b9_ios-5.5-2.png'), alt: "FeatsClub cohort screen for a swimming team" }
@@ -134,13 +156,16 @@ export const APPS = [
   {
     title: "Electromate Qatar",
     theme: "electro",
-    screenHeight: 1067,
     description: "An electronics store for the Qatar market. I connected the Flutter storefront to its Node.js backend and made data access 50% faster.",
     technologies: ["Flutter", "Clean Architecture", "Node.js", "Firebase"],
     icon: icon('Purple211/v4/b1/6d/66/b16d66b0-a5d8-8f2c-0d44-adcd578da378/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png'),
+    phoneScreens: [
+      { name: "Home", src: phoneScreen('Purple211/v4/56/58/ce/5658ceb1-44be-badd-1d1f-7770792b3190/14abb910-3432-48b9-b5f1-2f5bcec08bc6_IMG_3968.png') },
+      { name: "Product", src: phoneScreen('Purple221/v4/dc/16/88/dc1688b8-dafc-cda4-b754-38d89d02aed8/32958260-64fd-49ea-82d9-74759557da02_IMG_3971.png') }
+    ],
     screens: [
-      { src: screen('Purple211/v4/a4/4c/d6/a44cd611-b27a-a56b-7dfa-4ec680291499/f7c484ba-2dd8-4ef8-b5b5-9f10630148dd_IMG_3968.png'), alt: "Electromate home screen with best-selling electronics" },
-      { src: screen('Purple221/v4/74/7f/3b/747f3bbd-08db-75b9-0dd7-413ddb00d3ca/2bf6cf55-1929-459f-818b-1232e973df13_IMG_3970.png'), alt: "Electromate search results for Anker accessories" }
+      { src: screen('Purple211/v4/56/58/ce/5658ceb1-44be-badd-1d1f-7770792b3190/14abb910-3432-48b9-b5f1-2f5bcec08bc6_IMG_3968.png'), alt: "Electromate home screen with best-selling electronics" },
+      { src: screen('Purple221/v4/dc/16/88/dc1688b8-dafc-cda4-b754-38d89d02aed8/32958260-64fd-49ea-82d9-74759557da02_IMG_3971.png'), alt: "Electromate product page for wireless earbuds" }
     ],
     links: {
       appstore: "https://apps.apple.com/in/app/electromate-qatar/id6443866721"

@@ -5,6 +5,9 @@ Portfolio site built with React and Vite, deployed to GitHub Pages.
 ## Inspect layout
 The switch in the header outlines the page the way Flutter's layout inspector does. Any element with a `data-w` attribute appears in it, labelled with that Flutter widget name. The code is in `src/components/Inspector.jsx`.
 
+## 3D phone
+The hero phone is built with three.js in `src/phone/scene.js` and loads after the page. A flat version shows until then, and stays if 3D isn't available. Its screens are the `phoneScreens` lists in `src/data.js`.
+
 ## Colors and logo
 Tapping the logo in the hero repaints the page. The themes are listed in `src/theme.js` and their colors are in `src/index.css`. Standalone logo files are `public/logo.svg` (app icon) and `public/logo-mark.svg` (one color, no background).
 

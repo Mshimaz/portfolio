@@ -14,7 +14,8 @@
     "@fontsource-variable/anek-latin": "^5.3.1",
     "@fontsource-variable/anek-malayalam": "^5.3.1",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
